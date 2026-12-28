@@ -1,0 +1,13 @@
+name: Build Room Two Windows
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -A x64 -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+      - run: cmake --build build --config Release --target RoomTwo_VST3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RoomTwo-windows
+          path: build/RoomTwo_artefacts/Release/VST3
